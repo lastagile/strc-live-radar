@@ -519,18 +519,29 @@ def main() -> int:
     # Upsert latest market point into history so chart stays live automatically!
     last_hist = db["history"][-1]
     if quote_date >= last_hist["date"]:
+        # Clear any stale rolling price tags ("当前$" / "最新$") on earlier dates to prevent chart label clutter
+        for h in db["history"]:
+            if h["date"] != quote_date and (
+                h.get("tag", "").startswith("当前") or h.get("tag", "").startswith("最新")
+            ):
+                h["tag"] = ""
+
+        auto_note = (
+            f"自动行情更新：STRC ${latest['strc_price']:.2f} / "
+            f"MSTR ${latest['mstr_price']:.2f} (mNAV {latest['mnav']:.2f}x) / "
+            f"BTC ${latest['btc_price']:,}"
+        )
         existing_q = next((h for h in db["history"] if h["date"] == quote_date), None)
         if existing_q:
             existing_q["strc"] = latest["strc_price"]
             existing_q["mstr"] = latest["mstr_price"]
             existing_q["btc"] = latest["btc_price"]
             existing_q["mnav"] = latest["mnav"]
-            if existing_q.get("tag", "").startswith("当前"):
-                existing_q["tag"] = f"当前${latest['strc_price']:.1f}"
+            if not existing_q.get("tag") or existing_q.get("tag", "").startswith(("当前", "最新")):
+                existing_q["tag"] = f"最新${latest['strc_price']:.1f}"
+            if existing_q.get("note", "").startswith("自动行情更新"):
+                existing_q["note"] = auto_note
         else:
-            # Clear old "当前..." tag on previous tail
-            if last_hist.get("tag", "").startswith("当前"):
-                last_hist["tag"] = ""
             db["history"].append(
                 {
                     "date": quote_date,
@@ -543,7 +554,7 @@ def main() -> int:
                     "authB": latest["auth_cap_100m"],
                     "shares": latest["strc_shares_10k"],
                     "tag": f"最新${latest['strc_price']:.1f}",
-                    "note": f"自动行情更新：STRC ${latest['strc_price']:.2f} / MSTR ${latest['mstr_price']:.2f} (mNAV {latest['mnav']:.2f}x) / BTC ${latest['btc_price']:,}",
+                    "note": auto_note,
                 }
             )
             db["history"].sort(key=lambda x: x["date"])

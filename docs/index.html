@@ -163,8 +163,9 @@
         <div class="flex flex-wrap items-center gap-1.5">
           <span class="text-xs font-medium text-slate-400 mr-1">观察窗口：</span>
           <button data-range="all" class="range-btn px-2.5 py-1 rounded text-xs font-medium bg-sky-600 text-white transition">2026 全景</button>
-          <button data-range="wave1" class="range-btn px-2.5 py-1 rounded text-xs font-medium border border-slate-700 text-slate-300 hover:text-white transition">上轮买点复盘 (6月崩盘→9月止盈)</button>
-          <button data-range="recent" class="range-btn px-2.5 py-1 rounded text-xs font-medium border border-slate-700 text-slate-300 hover:text-white transition">近期放大 (9月底至今)</button>
+          <button data-range="wave1" class="range-btn px-2.5 py-1 rounded text-xs font-medium border border-slate-700 text-slate-300 hover:text-white transition">6月崩盘→9月止盈</button>
+          <button data-range="recent" class="range-btn px-2.5 py-1 rounded text-xs font-medium border border-slate-700 text-slate-300 hover:text-white transition">秋季至今 (9月底+)</button>
+          <button data-range="novWave" class="range-btn px-2.5 py-1 rounded text-xs font-medium border border-slate-700 text-slate-300 hover:text-white transition">最新两轮波段 (11月+)</button>
         </div>
 
         <div class="flex flex-wrap items-center gap-3 text-xs text-slate-300">
@@ -294,6 +295,107 @@
       </section>
     </div>
 
+    <!-- Section 4: Latest Research Review & Risk/Catalyst Radar (2026-12-04 Update) -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <!-- Left: Two-Wave Side-by-Side Comparison -->
+      <div class="lg:col-span-6 bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-semibold text-slate-100">四、两轮脱锚波段实战对比（11/20 vs 当前）</h2>
+            <p class="text-xs text-slate-400 mt-0.5">复盘 11/20 ($93.6→$98.9) 极速反弹逻辑，对比 12 月量子恐慌下的弹药与赔率</p>
+          </div>
+          <span class="px-2 py-0.5 rounded text-xs font-medium bg-sky-500/15 text-sky-300 border border-sky-500/30 shrink-0">2026-12-04 研报</span>
+        </div>
+
+        <div class="overflow-x-auto border border-slate-800 rounded-lg">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead class="bg-slate-950 text-slate-400 border-b border-slate-800">
+              <tr>
+                <th class="py-2 px-2.5 font-medium">核心维度</th>
+                <th class="py-2 px-2.5 font-medium">波段一 (11/20 买点)</th>
+                <th class="py-2 px-2.5 font-medium text-amber-300">波段二 (当前实时)</th>
+                <th class="py-2 px-2.5 font-medium">变化判定</th>
+              </tr>
+            </thead>
+            <tbody id="waveCompareBody" class="divide-y divide-slate-800/70 text-slate-200">
+              <tr>
+                <td class="py-2 px-2.5 text-slate-400">STRC 价格 / 折价</td>
+                <td class="py-2 px-2.5">$93.60 (-6.4%)</td>
+                <td id="cmpStrc" class="py-2 px-2.5 font-semibold text-amber-400">--</td>
+                <td id="cmpStrcTag" class="py-2 px-2.5">--</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-2.5 text-slate-400">涨回 $98 纯价差</td>
+                <td class="py-2 px-2.5">+4.70% (7天兑现至$98.9)</td>
+                <td id="cmpSpread" class="py-2 px-2.5 font-semibold text-emerald-400">--</td>
+                <td class="py-2 px-2.5 text-emerald-400">赔率更厚</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-2.5 text-slate-400">现成自由现金 (USD Cash)</td>
+                <td class="py-2 px-2.5 text-rose-400">$1.51亿 (偏薄)</td>
+                <td id="cmpCash" class="py-2 px-2.5 font-semibold text-emerald-400">--</td>
+                <td class="py-2 px-2.5 text-emerald-400">11/23 划现后 >5x</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-2.5 text-slate-400">剩余回购授权</td>
+                <td class="py-2 px-2.5 text-amber-400">$3.32亿 / $30亿</td>
+                <td id="cmpAuth" class="py-2 px-2.5 font-semibold text-emerald-400">--</td>
+                <td class="py-2 px-2.5 text-emerald-400">已扩容至 $40亿</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-2.5 text-slate-400">MSTR mNAV / 流通缩表</td>
+                <td class="py-2 px-2.5">0.89x / 7,765万股 (-26%)</td>
+                <td id="cmpMnav" class="py-2 px-2.5 font-semibold text-sky-400">--</td>
+                <td class="py-2 px-2.5 text-sky-400">浮筹再降 450万股</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-2.5 text-slate-400">BTC 价格 / 资产覆盖率</td>
+                <td class="py-2 px-2.5">$61,206 (~3.0x)</td>
+                <td id="cmpBtc" class="py-2 px-2.5 font-semibold text-teal-400">--</td>
+                <td id="cmpBtcTag" class="py-2 px-2.5 text-amber-400">覆盖率收窄需防插针</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-2.5 text-slate-400">主要恐慌催化</td>
+                <td class="py-2 px-2.5">11/30 MSCI 剔除前抛压</td>
+                <td class="py-2 px-2.5 text-slate-200">12/02 量子安全预警 + BTC 破位</td>
+                <td class="py-2 px-2.5 text-slate-300">MSCI 利空已出尽</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Right: Dec 2026 Quantum Panic, K33 Critique & Next Catalysts -->
+      <div class="lg:col-span-6 bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-3">
+        <div>
+          <h2 class="text-sm font-semibold text-slate-100">五、12月量子恐慌拆解、空头质疑与下周发令枪</h2>
+          <p class="text-xs text-slate-400 mt-0.5">基于 11/23 &amp; 11/30 SEC 8-K、Saylor 12/03 访谈与 K33 Research 报告的平衡研判</p>
+        </div>
+
+        <div class="space-y-2.5 text-xs text-slate-300 leading-relaxed">
+          <div class="p-2.5 rounded-lg bg-slate-950/70 border border-slate-800/80">
+            <div class="font-semibold text-amber-400 mb-1">1. 12/02–04 暴跌溯源：量子叙事冲击与流动性踩踏</div>
+            <p class="text-slate-400">12/02 晚间 Google / Cloudflare / OpenAI / Anthropic 联合预警加密体系风险、NSA 发布后量子迁移通告，叠加 Metaplanet 卖币传闻，触发全网 $20–$30亿爆仓。BTC 跌破 $51k（2024 年 8 月以来新低），MSTR 单日重挫 15.5%，STRC 从 $98.78 急跌破 $92，短期抹去约半年股息。MSCI 剔除本身已在 11/30 平稳落地（次日 MSTR 反涨 +7%）。</p>
+          </div>
+
+          <div class="p-2.5 rounded-lg bg-slate-950/70 border border-slate-800/80">
+            <div class="font-semibold text-emerald-400 mb-1">2. 制度突破与 Saylor 12/03 定调：现金池已就位，无需等发股</div>
+            <p class="text-slate-400">11/23 董事会首次将 <strong class="text-slate-200">$10亿 USD Reserve 划转至 USD Cash</strong> 并扩容授权至 $40亿；11/30 8-K 证实当周 $227.1M STRC 回购 <strong class="text-slate-200">100% 由 USD Cash 买单</strong>（11 月全月回购 $8.55亿，为买 BTC $2.16亿的近 4 倍）。Saylor 12/03 称量子恐慌是"营销叙事交易"，重申 STRC 为"3个月回归 $100 面值"的数字信用锚，愿将流通盘缩至 $40–$60亿。</p>
+          </div>
+
+          <div class="p-2.5 rounded-lg bg-slate-950/70 border border-slate-800/80">
+            <div class="font-semibold text-rose-400 mb-1">3. 客观风险（空头视角）与分批纪律</div>
+            <p class="text-slate-400">① <strong class="text-slate-200">BTC 资产覆盖率收窄</strong>：BTC 跌至 $50.8k 后，85.25 万枚 BTC 浮亏约 $210亿，对总债务+优先股的覆盖率降至 ~2.5x；若 BTC 进一步下探 $40k，STRC 可能插针 $84–$88，宜分批留仓；② <strong class="text-slate-200">K33 Research 质疑</strong>：12% 票息 vs 4% 现金储备收益存在 ~8% 负利差；③ <strong class="text-slate-200">12 月中旬 Nasdaq-100 年度审核</strong>存在次生波动风险。</p>
+          </div>
+
+          <div class="p-2.5 rounded-lg bg-sky-500/10 border border-sky-500/30">
+            <div class="font-semibold text-sky-300 mb-1">🎯 下一核心发令枪：12/07（下周一）SEC Form 8-K</div>
+            <p class="text-slate-300">紧盯下周一 8-K 是否证实管理层在 12/03–04 暴跌期间动用账上 <strong class="text-white">$8.11亿 USD Cash</strong> 大举抄底回购 STRC（若单周回购 &gt;$2.5亿且均价 &lt;$95，右侧强修复波段将正式确认）。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </div>
 
   <script>
@@ -328,25 +430,32 @@
         const mnav = L.mnav;
         const authRem = L.auth_remaining_100m;
         const cash = L.usd_cash_100m;
-        const reserveYrs = L.usd_reserve_100m / 14.2;
+        // Dynamic annual fixed obligation ($100M units): STRC dividends + ~$4.95亿 other preferreds & convert debt interest
+        const annualOblig100m = (L.strc_shares_10k * 1e4 * 100 * (L.strc_dividend_rate_pct / 100)) / 1e8 + 4.95;
+        const reserveYrs = L.usd_reserve_100m / annualOblig100m;
+        const totalCashYrs = (L.usd_reserve_100m + cash) / annualOblig100m;
         const spreadTo98 = ((98.0 - strc) / strc) * 100;
+        const btcVal100m = (L.btc_holdings * L.btc_price) / 1e8;
+        const totalSenior100m = 67.1 + 49.4 + L.strc_shares_10k * 0.01;
+        const covRatio = (btcVal100m + L.usd_reserve_100m + cash) / totalSenior100m;
 
         // Firepower score (0 - 100): ability to fund aggressive buybacks right now
         let fp = 0;
-        if (mnav >= 1.08) fp += 50;
-        else if (mnav >= 1.01) fp += 35;
-        else if (mnav >= 0.96) fp += 15;
-        else fp += 5;
+        if (mnav >= 1.08) fp += 40;
+        else if (mnav >= 1.00) fp += 28;
+        else if (mnav >= 0.95) fp += 16;
+        else fp += 6;
 
         if (authRem >= 8.0) fp += 25;
-        else if (authRem >= 3.0) fp += 12;
-        else fp += 3;
+        else if (authRem >= 3.0) fp += 14;
+        else fp += 4;
 
-        if (cash >= 4.0) fp += 15;
+        if (cash >= 6.0) fp += 25;
+        else if (cash >= 3.0) fp += 16;
         else if (cash >= 1.5) fp += 8;
         else fp += 3;
 
-        if (L.btc_sold_recent) fp += 15; // Willingness to monetize BTC when mNAV < 1
+        if (L.btc_sold_recent) fp += 10; // Willingness to monetize BTC when mNAV < 1
 
         fp = Math.min(100, fp);
 
@@ -362,18 +471,25 @@
           badgeCls = 'bg-rose-500/20 text-rose-300 border border-rose-500/40';
           headline = 'USD Reserve 利息安全垫低于警戒线，暂停波段抄底';
           reason = '隔离付息储备不足以覆盖 1.2 年刚性支出，需防范停派股息风险。';
-        } else if (strc <= 95.5 && (mnav >= 1.02 || authRem >= 8.0 || cash >= 4.0 || L.btc_sold_recent)) {
-          badge = '🟢 强建仓击球信号（筹资就位 + 折价充足）';
+        } else if (strc <= 95.5 && ((cash >= 4.0 && authRem >= 4.0) || mnav >= 1.02 || L.btc_sold_recent)) {
+          const isDeepCrash = L.btc_price < 55000;
+          badge = isDeepCrash
+            ? '🟢 强击球折价区（现成弹药就位 · 宜分批防 BTC 插针）'
+            : '🟢 强建仓击球信号（筹资就位 + 折价充足）';
           badgeCls = 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
-          headline = `筹资回购弹药已确认！STRC ($${strc.toFixed(2)}) 具备明确涨回 $98+ 的波段空间`;
-          reason = `一方面 47.5 亿美元 USD Reserve 锁死 ${reserveYrs.toFixed(1)} 年付息安全；另一方面当前 ${
-            mnav >= 1.02 ? `MSTR mNAV 已站上 ${mnav.toFixed(2)}x（可顺畅卖股筹资回购）` : '新授权/现金/卖币护盘资金已到位'
-          }，重现“6月底公布方案后一路推升至 $98+”的高胜率波段窗口（至 $98 纯价差 +${spreadTo98.toFixed(1)}%）。`;
-        } else if (strc <= 95.5 && mnav < 1.02) {
+          headline = `现成回购弹药充足！STRC ($${strc.toFixed(2)}) 折价 -${(100 - strc).toFixed(1)}%，涨回 $98 纯价差 +${spreadTo98.toFixed(1)}%`;
+          const ammoSource = cash >= 4.0
+            ? `账上现成自由现金 USD Cash 高达 $${cash.toFixed(2)}亿 + 剩余回购授权 $${authRem.toFixed(2)}亿（无需等发股即可直接下场回购）`
+            : (mnav >= 1.02 ? `MSTR mNAV 已站上 ${mnav.toFixed(2)}x（可顺畅卖股筹资回购）` : '已启动卖币/补现护盘');
+          const riskTail = isDeepCrash
+            ? ` 需注意 BTC 急跌至 $${L.btc_price.toLocaleString()} 使总资产覆盖率收窄至 ${covRatio.toFixed(2)}x，建议分批建仓防范 BTC 下探 $45k–$40k 时的情绪插针，紧盯 12/07 周一 8-K 实盘抄底确认。`
+            : ` 紧盯每周一 8-K 实盘回购节奏，目标 $97.5–$99 分批兑现。`;
+          reason = `当前 $${L.usd_reserve_100m.toFixed(2)}亿 USD Reserve（合计现金 $${(L.usd_reserve_100m + cash).toFixed(2)}亿，覆盖 ~${totalCashYrs.toFixed(1)} 年刚性息费）锁死付息底线；同时 ${ammoSource}。${riskTail}`;
+        } else if (strc <= 95.5) {
           badge = '🟡 左侧观察埋伏期（有价差空间 · 等筹资发令枪）';
           badgeCls = 'bg-sky-500/20 text-sky-300 border border-sky-500/40';
-          headline = `STRC ($${strc.toFixed(2)}) 已跌出波段空间，但 MSTR 破净 (${mnav.toFixed(2)}x) 暂卡住印股筹资脖子`;
-          reason = `兑付风险依然很低（USD Reserve 够付息 ${reserveYrs.toFixed(1)} 年），涨回 $98 有 +${spreadTo98.toFixed(1)}% 价差。但当前剩余授权仅 $${authRem.toFixed(2)}亿、USD Cash 仅 $${cash.toFixed(2)}亿，且 MSTR mNAV < 1x 叠加 11/30 MSCI 剔除抛压。策略上宜小仓试水吃 12.8% 日息，重点等两个重仓发令枪：① 新 8-K 宣布扩容授权并动用卖 BTC/补现；或 ② MSTR 消化抛压重返 1.02x mNAV！`;
+          headline = `STRC ($${strc.toFixed(2)}) 已跌出波段空间，但当前可动用现金与溢价通道偏紧`;
+          reason = `兑付安全垫依然稳固（USD Reserve $${L.usd_reserve_100m.toFixed(2)}亿，够付息 ${reserveYrs.toFixed(1)} 年），涨回 $98 有 +${spreadTo98.toFixed(1)}% 价差。但当前剩余授权 $${authRem.toFixed(2)}亿、USD Cash $${cash.toFixed(2)}亿、MSTR mNAV ${mnav.toFixed(2)}x。宜小仓吃高日息，等新 8-K 扩容授权/划转现金或 mNAV 重返 1.02x+ 再加仓。`;
         } else {
           badge = '🔵 持仓观望过渡区';
           badgeCls = 'bg-slate-700 text-slate-200';
@@ -381,7 +497,7 @@
           reason = `折价空间中等（距 $98 约 +${spreadTo98.toFixed(1)}%），已建底仓者可继续拿日息等待推升至 $98 附近止盈；空仓者建议等待更深折价（<$94）或更强筹资催化。`;
         }
 
-        return { fp, reserveYrs, spreadTo98, badge, badgeCls, headline, reason };
+        return { fp, reserveYrs, totalCashYrs, covRatio, spreadTo98, badge, badgeCls, headline, reason };
       }
 
       function renderDashboard() {
@@ -406,7 +522,7 @@
         document.getElementById('heroSpread98').textContent = `${sig.spreadTo98 >= 0 ? '+' : ''}${sig.spreadTo98.toFixed(2)}%`;
         document.getElementById('heroTotal60d').textContent = `含60天息 ${total60d >= 0 ? '+' : ''}${total60d.toFixed(2)}%`;
         document.getElementById('heroFirepower').textContent = `${sig.fp} / 100`;
-        document.getElementById('heroSafety').textContent = `现金垫 ${sig.reserveYrs.toFixed(1)} 年`;
+        document.getElementById('heroSafety').textContent = `总现金垫 ${sig.totalCashYrs.toFixed(1)} 年`;
 
         // 4 Funding Channels
         // Ch 1: MSTR ATM
@@ -416,7 +532,7 @@
         if (L.mnav >= 1.05) {
           ch1St.textContent = '畅通（可大额卖股）';
           ch1St.className = 'px-1.5 py-0.5 rounded text-xs font-medium bg-emerald-500/20 text-emerald-400';
-        } else if (L.mnav >= 1.00) {
+        } else if (L.mnav >= 0.99) {
           ch1St.textContent = '临界可用';
           ch1St.className = 'px-1.5 py-0.5 rounded text-xs font-medium bg-amber-500/20 text-amber-400';
         } else {
@@ -425,7 +541,7 @@
         }
         document.getElementById('ch1Bar').style.width = `${Math.max(8, Math.min(100, ((L.mnav - 0.8) / 0.5) * 100))}%`;
         document.getElementById('ch1Desc').textContent =
-          `剩余 MSTR ATM 额度 $${L.mstr_atm_remaining_100m.toFixed(1)}亿。mNAV > 1.0x 时卖 MSTR 买折价 STRC 增厚含币量；最近一周卖股筹资 $${L.last_weekly_mstr_sold_m.toFixed(1)}M。`;
+          `剩余 MSTR ATM 额度 $${L.mstr_atm_remaining_100m.toFixed(1)}亿。mNAV 破 1 时管理层自动减少发股（最近一周仅卖 $${L.last_weekly_mstr_sold_m.toFixed(1)}M），转由 USD Cash 承接 STRC 回购。`;
 
         // Ch 2: Repurchase Auth
         const usedPct = L.auth_cap_100m > 0 ? (L.cum_buyback_100m / L.auth_cap_100m) * 100 : 0;
@@ -444,7 +560,7 @@
         }
         document.getElementById('ch2Bar').style.width = `${Math.min(100, (L.auth_remaining_100m / 15) * 100)}%`;
         document.getElementById('ch2Desc').textContent =
-          `前两次均在消耗 80%–91% 时追加 $10亿。一旦新 8-K 宣布提至 $40亿+，代表新一轮回购战正式打响。`;
+          `已历经 $10亿→$20亿→$30亿→$40亿 四级扩容（每次消耗 80%–91% 即追加）。当前剩余 $${L.auth_remaining_100m.toFixed(2)}亿，若耗尽预计顺延提至 $${(L.auth_cap_100m + 10).toFixed(0)}亿。`;
 
         // Ch 3: USD Cash
         document.getElementById('ch3Cash').textContent = `$${L.usd_cash_100m.toFixed(2)}亿`;
@@ -457,9 +573,11 @@
           ch3St.textContent = '存量偏薄';
           ch3St.className = 'px-1.5 py-0.5 rounded text-xs font-medium bg-amber-500/20 text-amber-400';
         }
+        const cashBuyShares10k = Math.round((L.usd_cash_100m * 1e8) / L.strc_price / 1e4);
+        const cashBuyPct = ((cashBuyShares10k / Math.max(1, L.strc_shares_10k)) * 100).toFixed(1);
         document.getElementById('ch3Bar').style.width = `${Math.max(10, Math.min(100, (L.usd_cash_100m / 10) * 100))}%`;
         document.getElementById('ch3Desc').textContent =
-          `USD Reserve 仅限付息禁用于回购；USD Cash + 每月约 $20M 储备利息可直接下场护盘，无需等发股。`;
+          `11/23 董事会首次划转 $10亿储备至自由现金池。当前现成现金可直接买回约 ${cashBuyShares10k} 万股 STRC（占剩余流通盘 ${cashBuyPct}%），无需等发股！`;
 
         // Ch 4: BTC Monetization
         const btcValB = ((L.btc_holdings * L.btc_price) / 1e8).toFixed(0);
@@ -469,14 +587,32 @@
         if (L.btc_sold_recent) {
           ch4St.textContent = '已激活卖币护盘';
           ch4St.className = 'px-1.5 py-0.5 rounded text-xs font-medium bg-emerald-500/20 text-emerald-400';
+        } else if (sig.covRatio < 2.3) {
+          ch4St.textContent = '覆盖率承压';
+          ch4St.className = 'px-1.5 py-0.5 rounded text-xs font-medium bg-amber-500/20 text-amber-400';
         } else {
           ch4St.textContent = '待命后备弹药';
           ch4St.className = 'px-1.5 py-0.5 rounded text-xs font-medium bg-sky-500/20 text-sky-400';
         }
-        const covRatio = ((L.btc_holdings * L.btc_price) / 1e8 + L.usd_reserve_100m) / (67.1 + 16.0 + L.strc_shares_10k * 0.01 * 100);
-        document.getElementById('ch4Bar').style.width = `${Math.max(15, Math.min(100, (covRatio / 4.5) * 100))}%`;
+        document.getElementById('ch4Bar').style.width = `${Math.max(15, Math.min(100, (sig.covRatio / 4.5) * 100))}%`;
         document.getElementById('ch4Desc').textContent =
-          `全部 BTC 零质押，对 STRC 及优先债资产覆盖率达 ${covRatio.toFixed(2)}x。Saylor 11/19 已明牌 mNAV 低迷时可卖 BTC 折价买回 STRC。`;
+          `全部 BTC 零质押，总资产对全部债务+优先股覆盖率为 ${sig.covRatio.toFixed(2)}x。Saylor 12/03 重申“75% BTC / 25% 美元”合金结构与 3 个月回归面值承诺。`;
+
+        // Populate Section 4 Two-Wave Live Comparison Table
+        const discPct = (L.strc_price - 100).toFixed(1);
+        const shrinkPct = (((L.strc_shares_10k - L.peak_shares_10k) / L.peak_shares_10k) * 100).toFixed(1);
+        const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+        setTxt('cmpStrc', `$${L.strc_price.toFixed(2)} (${discPct}%)`);
+        const cmpStrcTag = document.getElementById('cmpStrcTag');
+        if (cmpStrcTag) {
+          cmpStrcTag.textContent = L.strc_price < 93.6 ? '折价更深 (黄金坑)' : '略高于波段一';
+          cmpStrcTag.className = `py-2 px-2.5 ${L.strc_price < 93.6 ? 'text-emerald-400 font-medium' : 'text-slate-300'}`;
+        }
+        setTxt('cmpSpread', `${sig.spreadTo98 >= 0 ? '+' : ''}${sig.spreadTo98.toFixed(2)}% (+${effY.toFixed(1)}%息)`);
+        setTxt('cmpCash', `$${L.usd_cash_100m.toFixed(2)}亿 (弹药足)`);
+        setTxt('cmpAuth', `$${L.auth_remaining_100m.toFixed(2)}亿 / $${L.auth_cap_100m.toFixed(0)}亿`);
+        setTxt('cmpMnav', `${L.mnav.toFixed(2)}x / ${L.strc_shares_10k.toLocaleString()}万股 (${shrinkPct}%)`);
+        setTxt('cmpBtc', `$${L.btc_price.toLocaleString()} (${sig.covRatio.toFixed(2)}x)`);
 
         // Sync calculator buy slider default to latest STRC price on first load
         if (!window.__calcInited) {
@@ -511,6 +647,7 @@
         if (!db) return [];
         if (currentRange === 'wave1') return db.history.filter(d => d.date >= '2026-06-01' && d.date <= '2026-09-30');
         if (currentRange === 'recent') return db.history.filter(d => d.date >= '2026-09-20');
+        if (currentRange === 'novWave') return db.history.filter(d => d.date >= '2026-11-01');
         return db.history;
       }
 
@@ -561,7 +698,9 @@
         const yStrc = (v) => topY1 - ((v - strcMin) / (strcMax - strcMin)) * topH;
         const mnavMin = 0.85, mnavMax = 1.38;
         const yMnav = (v) => topY1 - ((v - mnavMin) / (mnavMax - mnavMin)) * topH;
-        const btcMin = 50000, btcMax = 100000;
+        const minDataBtc = Math.min(...data.map(d => d.btc));
+        const btcMin = Math.min(42000, Math.floor(minDataBtc / 5000) * 5000 - 5000);
+        const btcMax = 100000;
         const yBtc = (v) => topY1 - ((v - btcMin) / (btcMax - btcMin)) * topH;
 
         // Wave Profit Zone ($97.5 - $99.5) & Buy Zone ($84 - $93.8)
