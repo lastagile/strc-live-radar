@@ -1,22 +1,23 @@
 {
   "meta": {
-    "updated_at_utc": "2026-12-13 23:43 UTC",
-    "last_8k_accession": "0001193125-26-488929",
-    "last_8k_date": "2026-12-07",
-    "last_8k_period_end": "2026-12-06",
+    "updated_at_utc": "2026-12-14 13:56 UTC",
+    "last_8k_accession": "0001193125-26-495265",
+    "last_8k_date": "2026-12-14",
+    "last_8k_period_end": "2026-12-13",
     "seen_8k_accessions": [
-      "0001193125-26-488929",
-      "0001193125-26-413164",
       "0001193125-26-353240",
-      "0001050446-26-000047",
       "0001193125-26-431146",
-      "0001193125-26-329565",
-      "0001193125-26-437776",
+      "0001193125-26-286871",
       "0001193125-26-452693",
+      "0001193125-26-329565",
       "0001193125-26-470961",
-      "0001193125-26-480940",
+      "0001193125-26-413164",
+      "0001050446-26-000047",
+      "0001193125-26-437776",
       "0001193125-26-462151",
-      "0001193125-26-286871"
+      "0001193125-26-495265",
+      "0001193125-26-480940",
+      "0001193125-26-488929"
     ]
   },
   "latest": {
@@ -25,23 +26,40 @@
     "strc_prev_close": 87.06,
     "strc_dividend_rate_pct": 12.0,
     "mstr_price": 60.16,
-    "mnav": 0.98,
-    "btc_price": 47660,
-    "btc_holdings": 853000,
-    "btc_avg_cost": 75409,
-    "usd_reserve_100m": 37.0,
-    "usd_cash_100m": 8.135,
-    "auth_cap_100m": 40.0,
-    "cum_buyback_100m": 33.994,
-    "auth_remaining_100m": 6.006,
-    "strc_shares_10k": 7012,
+    "mnav": 0.99,
+    "btc_price": 46913,
+    "btc_holdings": 853500,
+    "btc_avg_cost": 75392,
+    "usd_reserve_100m": 36.8,
+    "usd_cash_100m": 8.474,
+    "auth_cap_100m": 50.0,
+    "cum_buyback_100m": 37.066,
+    "auth_remaining_100m": 12.9,
+    "strc_shares_10k": 6678,
     "peak_shares_10k": 10489,
-    "mstr_atm_remaining_100m": 175.727,
+    "mstr_atm_remaining_100m": 172.074,
     "btc_sold_recent": false,
-    "last_weekly_buyback_m": 292.7,
-    "last_weekly_mstr_sold_m": 319.7
+    "last_weekly_buyback_m": 307.2,
+    "last_weekly_mstr_sold_m": 364.9
   },
   "filings_8k": [
+    {
+      "filing_date": "2026-12-14",
+      "period_end": "2026-12-13",
+      "accession": "0001193125-26-495265",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526495265/mstr-20261214.htm",
+      "strc_repurchased_shares": 3341810,
+      "strc_repurchased_m": 307.2,
+      "avg_buyback_price": 91.93,
+      "mstr_sold_m": 364.9,
+      "btc_delta": 500,
+      "btc_holdings": 853500,
+      "usd_reserve_100m": 36.8,
+      "usd_cash_100m": 8.474,
+      "auth_cap_100m": 50.0,
+      "auth_rem_100m": 12.9,
+      "funding_note": "🎯 回购授权扩容至 $50亿！；卖 MSTR 筹资 $364.9M；回购 STRC $307.2M (均价 $91.93)；增持 500 BTC；USD Reserve $36.80亿 / Cash $8.47亿"
+    },
     {
       "filing_date": "2026-12-07",
       "period_end": "2026-12-06",
@@ -941,6 +959,19 @@
       "shares": 7012,
       "tag": "最新$92.0",
       "note": "自动行情更新：STRC $91.96 / MSTR $60.16 (mNAV 0.98x) / BTC $47,660"
+    },
+    {
+      "date": "2026-12-13",
+      "strc": 91.96,
+      "mnav": 0.98,
+      "mstr": 60.16,
+      "btc": 47660,
+      "weeklyBuyM": 307.2,
+      "cumBuyB": 37.066,
+      "authB": 50.0,
+      "shares": 6678,
+      "tag": "扩容$50亿",
+      "note": "🎯 回购授权扩容至 $50亿！；卖 MSTR 筹资 $364.9M；回购 STRC $307.2M (均价 $91.93)；增持 500 BTC；USD Reserve $36.80亿 / Cash $8.47亿"
     }
   ]
 }
