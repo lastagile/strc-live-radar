@@ -179,9 +179,9 @@ def fetch_or_compute_mnav(
     net_senior_claims = max(0.0, debt_plus_other_pref_usd + strc_notional_usd - cash_total_usd)
     net_btc_equity_usd = max(1e9, btc_val_usd - net_senior_claims)
 
-    # Effective diluted share count (~432M at MSTR <= $85, rising toward ~468M above $135 as converts go ITM)
+    # Effective diluted share count (~444M as of mid-Dec 2026 after Nov-Dec ATM sales, rising above $85 as converts go ITM)
     itm_extra_m = max(0.0, min(42.0, (mstr_price - 85.0) * 0.65))
-    diluted_shares = (432.0 + itm_extra_m) * 1e6
+    diluted_shares = (444.0 + itm_extra_m) * 1e6
     net_btc_per_share = net_btc_equity_usd / diluted_shares
     if net_btc_per_share <= 0:
         return 0.95
@@ -313,15 +313,17 @@ def parse_8k_document(
     # Check if BTC was sold
     btc_sold = btc_delta < 0 or bool(re.search(r"sold\s+[\d,]+\s+bitcoin", text, flags=re.IGNORECASE))
 
-    # 7. STRC Dividend Rate
+    # 7. STRC Dividend Rate (matches both "on STRC Stock" and "Variable Rate Series A Perpetual Stretch Preferred Stock (“STRC”)")
     div_rate = prev_latest["strc_dividend_rate_pct"]
     m_div = re.search(
-        r"dividend rate per annum on STRC Stock[^\n\.]{0,140}?at\s+(\d{1,2}\.\d{2})%",
+        r"dividend rate per annum on [^\n\.]{0,120}?STRC[^\n\.]{0,160}?at\s+(\d{1,2}\.\d{2})%",
         text,
         flags=re.IGNORECASE,
     )
     if m_div:
         div_rate = float(m_div.group(1))
+
+    has_capital_update = bool(m_rep or m_atm or m_btc or m_res or m_rem or m_cap_inc)
 
     # Build concise Chinese funding summary note
     notes = []
@@ -346,7 +348,14 @@ def parse_8k_document(
         notes.append(f"增持 {btc_delta:,} BTC")
     elif btc_delta < 0:
         notes.append(f"⚠️ 卖出 {abs(btc_delta):,} BTC 补充流动性")
-    notes.append(f"USD Reserve ${usd_reserve_100m:.2f}亿 / Cash ${usd_cash_100m:.2f}亿")
+    if m_div:
+        m_period = re.search(r"record dates from ([A-Z][a-z]+ \d{1,2}, 20\d\d)", text, flags=re.IGNORECASE)
+        p_lbl = m_period.group(1) if m_period else "次月"
+        notes.append(f"宣告 STRC 维持 {div_rate:.2f}% 日息（{p_lbl}起；不提息）")
+    if has_capital_update:
+        notes.append(f"USD Reserve ${usd_reserve_100m:.2f}亿 / Cash ${usd_cash_100m:.2f}亿")
+    elif not notes:
+        return None
 
     new_shares_10k = max(0, round(prev_latest["strc_shares_10k"] - strc_rep_shares / 1e4))
 
@@ -355,6 +364,7 @@ def parse_8k_document(
         "period_end": period_end,
         "accession": accession,
         "url": url,
+        "has_capital_update": has_capital_update,
         "strc_repurchased_shares": strc_rep_shares,
         "strc_repurchased_m": round(strc_rep_m, 1),
         "avg_buyback_price": round((strc_rep_m * 1e6 / strc_rep_shares), 2) if strc_rep_shares > 0 else 0.0,
@@ -451,39 +461,40 @@ def main() -> int:
                 )
                 db["filings_8k"] = db["filings_8k"][:40]
 
-                # Add / update history point for period_end
-                hist_date = parsed["period_end"]
-                tag = ""
-                if "扩容" in parsed["funding_note"]:
-                    tag = f"扩容${parsed['auth_cap_100m']:.0f}亿"
-                elif parsed["btc_sold"]:
-                    tag = "卖BTC护盘"
-                existing = next((h for h in db["history"] if h["date"] == hist_date), None)
-                if existing:
-                    existing["weeklyBuyM"] = parsed["strc_repurchased_m"]
-                    existing["cumBuyB"] = parsed["cum_buyback_100m"]
-                    existing["authB"] = parsed["auth_cap_100m"]
-                    existing["shares"] = parsed["strc_shares_10k"]
-                    existing["note"] = parsed["funding_note"]
-                    if tag:
-                        existing["tag"] = tag
-                else:
-                    db["history"].append(
-                        {
-                            "date": hist_date,
-                            "strc": latest["strc_price"],
-                            "mnav": latest["mnav"],
-                            "mstr": latest["mstr_price"],
-                            "btc": latest["btc_price"],
-                            "weeklyBuyM": parsed["strc_repurchased_m"],
-                            "cumBuyB": parsed["cum_buyback_100m"],
-                            "authB": parsed["auth_cap_100m"],
-                            "shares": parsed["strc_shares_10k"],
-                            "tag": tag,
-                            "note": parsed["funding_note"],
-                        }
-                    )
-                db["history"].sort(key=lambda x: x["date"])
+                # Add / update history point for period_end only when capital/buyback/BTC updates exist
+                if parsed.get("has_capital_update", True):
+                    hist_date = parsed["period_end"]
+                    tag = ""
+                    if "扩容" in parsed["funding_note"]:
+                        tag = f"扩容${parsed['auth_cap_100m']:.0f}亿"
+                    elif parsed["btc_sold"]:
+                        tag = "卖BTC护盘"
+                    existing = next((h for h in db["history"] if h["date"] == hist_date), None)
+                    if existing:
+                        existing["weeklyBuyM"] = parsed["strc_repurchased_m"]
+                        existing["cumBuyB"] = parsed["cum_buyback_100m"]
+                        existing["authB"] = parsed["auth_cap_100m"]
+                        existing["shares"] = parsed["strc_shares_10k"]
+                        existing["note"] = parsed["funding_note"]
+                        if tag:
+                            existing["tag"] = tag
+                    else:
+                        db["history"].append(
+                            {
+                                "date": hist_date,
+                                "strc": latest["strc_price"],
+                                "mnav": latest["mnav"],
+                                "mstr": latest["mstr_price"],
+                                "btc": latest["btc_price"],
+                                "weeklyBuyM": parsed["strc_repurchased_m"],
+                                "cumBuyB": parsed["cum_buyback_100m"],
+                                "authB": parsed["auth_cap_100m"],
+                                "shares": parsed["strc_shares_10k"],
+                                "tag": tag,
+                                "note": parsed["funding_note"],
+                            }
+                        )
+                    db["history"].sort(key=lambda x: x["date"])
 
         db["meta"]["seen_8k_accessions"] = list(seen_8k)[:80]
     except Exception as exc:
